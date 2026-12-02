@@ -1,0 +1,22 @@
+{
+  "templateId": "next-techrepair-sharp",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "9f8e93b0508607e04d4fb07bcbfb53465076761b68bbfc91760927bbd2607a0a",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 245226
+    },
+    {
+      "mode": "dark",
+      "sha256": "2403f243fef43546a38cda42cbebac22724aff06614b06e3797217bf76f6b371",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 212809
+    }
+  ]
+}

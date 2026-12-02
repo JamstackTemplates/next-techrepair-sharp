@@ -17,7 +17,21 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
+File ownership for this site:
+
+- `site.config.json`: the business name (read via `lib/site.ts`; never repeat it as a literal).
+- `content/business.ts`: email, phone, address, `findUs` (the only sentence naming the landmark), hours,
+  warranty days, diagnostic fee, Contact copy. Helpers `addressLine`, `phoneHref`, `money`.
+- `content/repairs.ts`: families, devices, the 16 repairs, `homeRail`, derived values and `validateRepairs`.
+- `app/**/page.tsx`: page copy as children of named components (`Hero.Heading` is one plain string;
+  the component splits sentences and accents the last).
+- `components/art/`: inline SVG artwork. No business-specific text in art; generic marks only.
+- `components/hero.tsx`, `home-sections.tsx`, `repair-guide.tsx`, `process.tsx`, `small-print.tsx`:
+  section layouts. `repair-guide.tsx` is the client filter; without JavaScript every row shows.
+- Tests: `tests/repairs.test.ts` (collection, derived values, filter, schema), `tests/hours.test.ts`,
+  `tests/wording.test.ts` (enquiry wording, notices, identity literals).
+
+`content/business.ts` holds the shared business details. When building a
 site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior.
@@ -81,3 +95,13 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

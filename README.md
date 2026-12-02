@@ -1,52 +1,82 @@
-# JamstackTemplates Next.js starter
+# Circuit & Glass Repair
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static website for an independent phone, tablet and laptop repair bench: a price guide with turnaround
+times, how a repair works, and a repair quote enquiry form. The business, its address and its prices are
+fictitious sample content for the Jamstacks gallery; replace them with your own.
 
-## Build your website
-
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+Local development requires Node 24 or later and npm. Run `npm ci` and `npm run dev`, or `npm run check`
+for the tests, typecheck and static export.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Hero with the exploded-view drawing, the three repair families, turnaround rail, promises, steps, Find the bench, quote band |
+| `/repairs/` | The price guide: every repair with price range, turnaround, stock stamp; family and device filters |
+| `/how-it-works/` | Five steps, parts grades, warranty and data, swollen-battery safety, FAQ |
+| `/contact/` | Repair quote enquiry: hosted support form when configured, visible email always |
+| `/404.html` | "This page didn't survive the drop." |
 
 ## Make it yours
 
-| File | Owns |
+| What you want to change | Where |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| Business name | `site.config.json` → `name` (header, footer, titles and structured data all read it) |
+| Email, phone, address, landmark sentence, hours, warranty days, board diagnostic fee | `content/business.ts` → `business` |
+| Prices, turnaround, stock, adding or removing repairs | `content/repairs.ts` → `repairs` (see below) |
+| Which six repairs hang on Home's turnaround rail | `content/repairs.ts` → `homeRail` |
+| Family names and summaries | `content/repairs.ts` → `families` |
+| Home headline, introduction and section copy | `app/page.tsx` (e.g. `<Hero.Heading>`) |
+| Price guide heading and the "What a guide price covers" clauses | `app/repairs/page.tsx` |
+| Steps, parts grades, warranty clauses, safety panel, FAQ | `app/how-it-works/page.tsx` |
+| Contact heading, introduction and "What to put in your message" list | `content/business.ts` → `business.enquiries` |
+| 404 copy | `app/not-found.tsx` |
+| Footer disclaimer and nav | `components/site-footer.tsx` |
+| Colours, fonts, textures | `app/tailwind.input.css` |
+| Artwork | `components/art/` (exploded view, bench art, icons) |
+| Structured data | `lib/structured-data.ts` (derived from content; no copy to edit) |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+### The price guide (`content/repairs.ts`)
+
+Each repair has:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique kebab-case id, also the row anchor (`/repairs/#phone-battery`). Keep it stable. |
+| `family` | `screen`, `battery` or `board` |
+| `devices` | One or more of `phone`, `tablet`, `laptop` |
+| `name`, `summary`, `note?` | Visible copy, written out in full |
+| `priceFrom`, `priceTo?` | Whole US dollars, parts and labour included. Leave out `priceTo` for a fixed price. |
+| `turnaround` | `{ min, max, unit }` with unit `minutes`, `hours` or `business-days` |
+| `whileYouWait` | Shows "While you wait" or "Leave it with us" |
+| `availability` | `in-stock`, `order-in` ("Part ordered on quote") or `paused` (greyed out, no price, left out of the schema) |
+
+Home's from-prices, fastest turnarounds, repair counts and the rail positions are all calculated from
+this list. A common edit, such as putting `laptop-display-panel` back `in-stock` with `priceTo: 499`,
+needs no other file. `npm test` validates ids, references, price and turnaround bounds, and names
+the repair to fix when something is wrong.
+
+### Hours and the open-now badge
+
+`business.hours` holds seven same-day intervals in `site.config.json`'s `timeZone`
+(`America/Los_Angeles`). The badge and "today" highlight are computed in the browser and refresh
+every minute; static and no-JavaScript output shows "See opening hours". Overnight hours are not
+supported. Leave `phone` blank to hide every phone row; leave `address.street` blank to hide Find the
+bench and the map; leave `hours` empty to hide the hours table and badge.
+
+## Design
+
+"Exploded view on the anti-static mat": devices drawn as service-manual exploded diagrams on a dotted
+ESD bench mat, with chamfered plates, copper traces and repair tags. Fonts are Chakra Petch (display),
+IBM Plex Sans (body) and IBM Plex Mono (prices, codes), self-hosted from Fontsource under the SIL Open
+Font License. Each section sits on a different bench surface with its own edge: a bare circuit
+board with castellated half-hole edges (Home's repair families), an oscilloscope screen under a ribbon
+cable with snap-off mouse bites (turnaround rail), a screw-sorting project mat (steps), a cutting mat with
+angle guides (Find the bench, Contact) and a tear-off ticket edge (quote bands). Inner page heads are
+framed as engineering drawing sheets with a title block; the price guide has ring-binder punch holes.
+These live in `components/decor.tsx` and the "Bench decorations" block of `app/tailwind.input.css`, and
+are hidden in print. The artwork contains no business name or contact details; the name shown on the site is
+live text from `site.config.json`.
 
 ## Appearance and optional local-business features
 

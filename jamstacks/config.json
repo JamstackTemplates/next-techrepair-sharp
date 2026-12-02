@@ -1,0 +1,23 @@
+{
+  "name": "Circuit & Glass Repair",
+  "description": "List screen, battery, and logic-board repairs with guide pricing, turnaround times, and a repair quote form.",
+  "tech": "next",
+  "type": "techrepair",
+  "style": "sharp",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "919e957a2c0fc581e118b0b6ce86f6e90f7daefc08b5bb9d8c7749048a1e879a"
+  }
+}

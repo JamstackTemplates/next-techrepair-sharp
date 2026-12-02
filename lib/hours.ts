@@ -9,6 +9,30 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+/**
+ * Parse a compact weekly schedule such as "Mo-Fr 09:30–18:30; Sa 10:00–17:00" into seven records.
+ * Days not listed are closed. A blank schedule returns [] (no hours published).
+ */
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const codes = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`hours: can't read "${entry.trim()}"; use e.g. "Mo-Fr 09:30–18:30"`);
+    const [, start, end, opens, closes] = match;
+    const first = codes.indexOf(start);
+    const last = codes.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`hours: unknown day range in "${entry.trim()}"`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`hours: ${hours[day].day} is listed twice`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 export function validateHours(hours: readonly OpeningHours[]): void {

@@ -1,52 +1,171 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  "Exploded view on the anti-static mat".
+  Light: a service manual on a grey ESD mat. Dark: the bench under the task lamp.
+  Every colour starts here, in light, automatic-dark and explicit-dark blocks.
+*/
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
+  --bg: #e9edec;            /* the mat */
+  --dots: #c3cdcb;          /* mat dots */
+  --surface: #f8faf9;       /* plates */
+  --text: #13232b;          /* ink */
+  --muted: #51626a;
+  --line: #afbdbc;          /* hairlines */
+  --accent: #0b6a4e;        /* solder-mask green, carries white text */
+  --accent-hover: #08543e;
+  --accent-ink: #0b6a4e;    /* green used as text on plates */
   --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --copper: #b5602a;
+  --copper-ink: #9a4f1f;    /* copper as small text, 4.5:1 on plates */
+  --glass: #cfe6ee;
+  --amber: #b07a06;
+  --amber-ink: #8a5f00;
+  --signal: #0b8f6a;
+  --bar: #13232b;           /* header and footer plate */
+  --on-bar: #e4ecea;
+  --bar-muted: #9fb2b6;
+  --band: #13232b;          /* full-bleed ink band */
+  --focus: #b5602a;
+  --shadow: #13232b;
+  --glow: transparent;
+  /* artwork */
+  --art-line: #13232b;
+  --art-glass: #cfe6ee;
+  --art-sheen: #ffffff;
+  --art-panel: #1d2c33;
+  --art-frame: #b9c4c4;
+  --art-side: #7d8c8f;
+  --art-cell: #3d4b51;
+  --art-cell-mark: #dfe6e6;
+  --art-board: #2c6b55;
+  --art-board-hi: #3b8a6e;
+  --art-chip: #1b262b;
+  --art-chip-hi: #a9b6b8;
+  --art-copper: #b5602a;
+  --art-paper: #eadcb9;
+  --art-steel: #a2afb1;
+  --art-steel-dark: #6b7a7e;
+  --art-plastic: #e1a63a;
+  --art-tray: #2b3a40;
+  --art-mat: #d5dcdb;
+  --map-filter: grayscale(.2);
+  --board-band: #d9e6df;    /* bare-board band */
+  --board-trace: #8fb3a2;
+  --phosphor: #5fd9b5;
+  --cut-mat: #cfd8d6;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
  :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
+  --bg: #0e171b;
+  --dots: #1f2e33;
+  --surface: #15232a;
+  --text: #e4ecea;
+  --muted: #9aafb3;
+  --line: #2e434a;
+  --accent: #13805f;
+  --accent-hover: #0f6b4f;
+  --accent-ink: #5fd9b5;
   --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --copper: #e0925a;
+  --copper-ink: #e9a372;
+  --glass: #1f3f4a;
+  --amber: #e3b341;
+  --amber-ink: #e3b341;
+  --signal: #5fd9b5;
+  --bar: #081014;
+  --on-bar: #e4ecea;
+  --bar-muted: #8fa6ab;
+  --band: #081014;
+  --focus: #e9a372;
+  --shadow: #050a0c;
+  --glow: rgba(224, 146, 90, .55);
+  --art-line: #8fabb0;
+  --art-glass: #1f3f4a;
+  --art-sheen: #9fe3f5;
+  --art-panel: #071013;
+  --art-frame: #3b4c52;
+  --art-side: #070d10;
+  --art-cell: #2a3a40;
+  --art-cell-mark: #9fb3b6;
+  --art-board: #1c4e3e;
+  --art-board-hi: #2a6b55;
+  --art-chip: #0a1215;
+  --art-chip-hi: #5d7175;
+  --art-copper: #e0925a;
+  --art-paper: #3f3726;
+  --art-steel: #56676c;
+  --art-steel-dark: #34444a;
+  --art-plastic: #c8902c;
+  --art-tray: #0a1316;
+  --art-mat: #17252a;
+  --map-filter: grayscale(.4) brightness(.8) contrast(1.1);
+  --board-band: #0f211b;
+  --board-trace: #1f4537;
+  --phosphor: #5fd9b5;
+  --cut-mat: #142228;
   color-scheme: dark;
  }
 }
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
+  --bg: #0e171b;
+  --dots: #1f2e33;
+  --surface: #15232a;
+  --text: #e4ecea;
+  --muted: #9aafb3;
+  --line: #2e434a;
+  --accent: #13805f;
+  --accent-hover: #0f6b4f;
+  --accent-ink: #5fd9b5;
   --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --copper: #e0925a;
+  --copper-ink: #e9a372;
+  --glass: #1f3f4a;
+  --amber: #e3b341;
+  --amber-ink: #e3b341;
+  --signal: #5fd9b5;
+  --bar: #081014;
+  --on-bar: #e4ecea;
+  --bar-muted: #8fa6ab;
+  --band: #081014;
+  --focus: #e9a372;
+  --shadow: #050a0c;
+  --glow: rgba(224, 146, 90, .55);
+  --art-line: #8fabb0;
+  --art-glass: #1f3f4a;
+  --art-sheen: #9fe3f5;
+  --art-panel: #071013;
+  --art-frame: #3b4c52;
+  --art-side: #070d10;
+  --art-cell: #2a3a40;
+  --art-cell-mark: #9fb3b6;
+  --art-board: #1c4e3e;
+  --art-board-hi: #2a6b55;
+  --art-chip: #0a1215;
+  --art-chip-hi: #5d7175;
+  --art-copper: #e0925a;
+  --art-paper: #3f3726;
+  --art-steel: #56676c;
+  --art-steel-dark: #34444a;
+  --art-plastic: #c8902c;
+  --art-tray: #0a1316;
+  --art-mat: #17252a;
+  --map-filter: grayscale(.4) brightness(.8) contrast(1.1);
+  --board-band: #0f211b;
+  --board-trace: #1f4537;
+  --phosphor: #5fd9b5;
+  --cut-mat: #142228;
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-ui: 0;
 }
 @theme inline {
   --color-bg: var(--bg);
@@ -57,9 +176,19 @@
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-line: var(--line);
+  --color-copper: var(--copper);
+  --color-copper-ink: var(--copper-ink);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-signal: var(--signal);
+  --color-glass: var(--glass);
+  --color-bar: var(--bar);
+  --color-on-bar: var(--on-bar);
+  --color-bar-muted: var(--bar-muted);
+  --color-band: var(--band);
 }
 :root {
-  --measure: 42rem;
+  --measure: 40rem;
   --jamstacks-font-family: var(--font-sans);
   --jamstacks-color-text: var(--text);
   --jamstacks-color-background: var(--surface);
@@ -67,46 +196,300 @@
   --jamstacks-color-border: var(--line);
   --jamstacks-color-muted: var(--muted);
   --jamstacks-color-link: var(--accent-ink);
-  --jamstacks-border-radius: var(--radius-ui);
-  --jamstacks-control-height: 2.75rem;
+  --jamstacks-border-radius: 0;
+  --jamstacks-control-height: 2.875rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
-  --jamstacks-toggle-border: var(--line);
-  --jamstacks-toggle-background: var(--surface);
-  --jamstacks-toggle-dark-background: var(--surface);
+  --jamstacks-toggle-color: var(--on-bar);
+  --jamstacks-toggle-dark-color: var(--on-bar);
+  --jamstacks-toggle-border: #3b5058;
+  --jamstacks-toggle-background: var(--bar);
+  --jamstacks-toggle-dark-background: var(--bar);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
+  html {
+    background-color: var(--bg);
+    /* ESD mat: dots on an 8px grid */
+    background-image: radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 1.4px);
+    background-size: 8px 8px;
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { margin: 0; line-height: 1.6; font-size: 1.0625rem; }
+  main { min-height: 65vh; display: block; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
   a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  button { cursor: pointer; font: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  ::selection { background: var(--copper); color: #fff; }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+@utility font-display { font-family: var(--font-display); }
+@utility font-mono { font-family: var(--font-mono); }
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
+  /* A chamfered plate: cut corners top-left and bottom-right, a hairline that follows the cuts. */
+  .plate {
+    --c: 18px;
+    --plate-bg: var(--surface);
+    --plate-line: var(--line);
+    position: relative;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    background:
+      linear-gradient(135deg, transparent calc(var(--c) * .7071 - .75px), var(--plate-line) 0 calc(var(--c) * .7071 + .75px), transparent 0) top left / var(--c) var(--c) no-repeat,
+      linear-gradient(315deg, transparent calc(var(--c) * .7071 - .75px), var(--plate-line) 0 calc(var(--c) * .7071 + .75px), transparent 0) bottom right / var(--c) var(--c) no-repeat,
+      var(--plate-bg);
+    box-shadow: inset 0 0 0 1px var(--plate-line);
+  }
+  /* Faint engineering grid inside a plate. */
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 35%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  /* A hard offset shadow in ink, applied to a wrapper so the chamfer clip keeps it. */
+  .lifted { filter: drop-shadow(4px 4px 0 var(--shadow)); }
+  :root.dark .lifted { filter: drop-shadow(4px 4px 0 var(--shadow)) drop-shadow(0 0 18px rgba(0,0,0,.35)); }
+
+  .button {
+    --c: 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3rem; padding: .7rem 1.35rem;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    background: var(--accent); color: var(--on-accent);
+    font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; letter-spacing: .01em;
+    text-decoration: none; transition: background-color .15s;
+  }
+  .button:hover { background: var(--accent-hover); text-decoration: none; }
+  .button:focus-visible { outline-offset: 4px; }
+  .button-quiet {
+    background:
+      linear-gradient(135deg, transparent calc(var(--c) * .7071 - .75px), currentColor 0 calc(var(--c) * .7071 + .75px), transparent 0) top left / var(--c) var(--c) no-repeat,
+      linear-gradient(315deg, transparent calc(var(--c) * .7071 - .75px), currentColor 0 calc(var(--c) * .7071 + .75px), transparent 0) bottom right / var(--c) var(--c) no-repeat,
+      transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    color: var(--text);
+  }
+  .button-quiet:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+  .text-link { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; }
+  .eyebrow { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); letter-spacing: .02em; }
+  .code { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; color: var(--copper-ink); }
+  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem 1rem; z-index: 200; background: var(--surface); color: var(--text); }
   .skip-link:focus { top: 1rem; }
+
+  /* Rubber-stamp availability marks */
+  .stamp {
+    display: inline-block; padding: .12rem .5rem; border: 1.5px solid currentColor;
+    font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .02em; line-height: 1.5;
+    transform: rotate(-3deg); white-space: nowrap;
+  }
+
+  /* Turnaround gauge: chamfered bar filled on the shared log scale. */
+  .gauge {
+    --fill: .5;
+    position: relative; height: .6rem; width: 100%;
+    background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 6));
+    box-shadow: inset 0 0 0 1px var(--line);
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  }
+  .gauge::after {
+    content: ""; position: absolute; inset: 1px auto 1px 1px; width: calc(max(var(--fill), .04) * (100% - 2px));
+    background: var(--copper);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
+
+/* ---- Bench decorations and section edges ------------------------------------------------ */
+/* Ruler ticks: minor every 8px, major every 40px, drawn in currentColor along the bottom. */
+.ruler {
+  background:
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px) left bottom / 100% 35% no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 40px) left bottom / 100% 100% no-repeat;
+}
+.ruler-y {
+  background:
+    repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 8px) right top / 35% 100% no-repeat,
+    repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 40px) right top / 100% 100% no-repeat;
+}
+
+/* A bare-board band with castellated (half-hole plated) edges top and bottom. */
+.board-band {
+  --pitch: 30px; --hole: 7px;
+  position: relative;
+  background-color: var(--board-band);
+  -webkit-mask:
+    radial-gradient(circle var(--hole) at calc(var(--pitch) / 2) 0, #0000 97%, #000) left top / var(--pitch) 51% repeat-x,
+    radial-gradient(circle var(--hole) at calc(var(--pitch) / 2) 100%, #0000 97%, #000) left bottom / var(--pitch) 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--hole) at calc(var(--pitch) / 2) 0, #0000 97%, #000) left top / var(--pitch) 51% repeat-x,
+    radial-gradient(circle var(--hole) at calc(var(--pitch) / 2) 100%, #0000 97%, #000) left bottom / var(--pitch) 51% repeat-x;
+}
+.board-band::before, .board-band::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px; pointer-events: none;
+  background: radial-gradient(circle 11px at calc(var(--pitch) / 2) var(--y), var(--copper) 0 10.5px, transparent 11px) left top / var(--pitch) 12px repeat-x;
+}
+.board-band::before { top: 0; --y: 0; }
+.board-band::after { bottom: 0; --y: 12px; }
+/* Faint trace network printed on the band. */
+.pcb-print {
+  background-color: var(--board-trace);
+  -webkit-mask: var(--pcb-tile) 0 0 / 240px 240px repeat; mask: var(--pcb-tile) 0 0 / 240px 240px repeat;
+}
+
+/* Ribbon cable along an edge: amber flex with copper conductors and two stiffeners. */
+.ribbon {
+  height: 18px;
+  background:
+    linear-gradient(to right, transparent 0 8%, var(--art-chip) 8% calc(8% + 46px), transparent 0 calc(92% - 46px), var(--art-chip) 0 92%, transparent 0),
+    repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--art-copper) 75%, #000) 2px 3px),
+    var(--art-plastic);
+  box-shadow: 0 1px 0 #0005, 0 -1px 0 #0003;
+}
+/* Mouse bites: the breakaway holes left when a panel is snapped apart. */
+.mouse-bites {
+  height: 10px;
+  background: radial-gradient(circle 3px, var(--bg) 0 2.6px, transparent 3px) left center / 12px 10px repeat-x;
+}
+
+/* Oscilloscope graticule: 10 × 8 divisions, a centre cross with minor ticks. */
+.graticule {
+  background:
+    linear-gradient(to right, transparent calc(50% - .5px), color-mix(in srgb, var(--phosphor) 22%, transparent) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(to bottom, transparent calc(50% - .5px), color-mix(in srgb, var(--phosphor) 22%, transparent) 0 calc(50% + .5px), transparent 0),
+    repeating-linear-gradient(to right, color-mix(in srgb, var(--phosphor) 11%, transparent) 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--phosphor) 11%, transparent) 0 1px, transparent 1px 12.5%);
+}
+
+/* Magnetic project mat: numbered-cell grid for sorting screws by step. */
+.project-mat {
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 80%, transparent) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 80%, transparent) 1.5px, transparent 1.5px);
+  background-size: 120px 120px;
+}
+.screws-print {
+  background-color: var(--muted);
+  -webkit-mask: var(--screw-tile) 0 0 / 240px 240px repeat; mask: var(--screw-tile) 0 0 / 240px 240px repeat;
+  opacity: .35;
+}
+
+/* Self-healing cutting mat: 10px minor and 50px major grid. */
+.cut-mat {
+  background-color: var(--cut-mat);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+}
+
+/* Tear-off ticket edge: half-holes along the top and a dashed fold line under them. */
+.perf-top {
+  -webkit-mask: radial-gradient(circle 6px at 11px 0, #0000 97%, #000) left top / 22px 100% repeat-x;
+  mask: radial-gradient(circle 6px at 11px 0, #0000 97%, #000) left top / 22px 100% repeat-x;
+}
+.perf-top::before {
+  content: ""; position: absolute; inset: 16px 0 auto; height: 0; border-top: 2px dashed rgba(255, 255, 255, .35); pointer-events: none;
+}
+
+/* Hazard tape edge for the swollen-battery warning. */
+.hazard { background: repeating-linear-gradient(-45deg, var(--amber) 0 14px, var(--bar) 14px 28px); }
+
+/* Ring-binder punch holes down the left margin of a service-manual page. */
+.punched::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -2.75rem; width: 22px; pointer-events: none;
+  background: radial-gradient(circle 9px at 11px 11px, var(--bg) 0 7.5px, var(--line) 8px 9px, transparent 9.5px) 0 300px / 22px 420px repeat-y;
+}
+@media (max-width: 1023px) { .punched::before { display: none; } }
+
+/* ---- Exploded view: the signature ------------------------------------------------------ */
+.xv-layer { transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s, filter .25s; transform-box: view-box; }
+.xv-layer .xv-outline { transition: stroke .25s, stroke-width .25s; }
+.xv-leader { transition: stroke .25s, opacity .25s; }
+/* Highlight from any trigger on the page: callouts, bench plates, filter chips. */
+main:has(.hl-glass:is(:hover, :focus-visible), .hl-glass[aria-pressed="true"]) .xv-glass,
+main:has(.hl-cell:is(:hover, :focus-visible), .hl-cell[aria-pressed="true"]) .xv-cell,
+main:has(.hl-board:is(:hover, :focus-visible), .hl-board[aria-pressed="true"]) .xv-board {
+  transform: translateY(-14px);
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+main:has(.hl-glass:is(:hover, :focus-visible), .hl-glass[aria-pressed="true"]) .xv-glass .xv-outline,
+main:has(.hl-cell:is(:hover, :focus-visible), .hl-cell[aria-pressed="true"]) .xv-cell .xv-outline,
+main:has(.hl-board:is(:hover, :focus-visible), .hl-board[aria-pressed="true"]) .xv-board .xv-outline {
+  stroke: var(--copper); stroke-width: 2.5;
+}
+main:has(.hl-glass:is(:hover, :focus-visible), .hl-glass[aria-pressed="true"]) .xv-layer:not(.xv-glass),
+main:has(.hl-cell:is(:hover, :focus-visible), .hl-cell[aria-pressed="true"]) .xv-layer:not(.xv-cell),
+main:has(.hl-board:is(:hover, :focus-visible), .hl-board[aria-pressed="true"]) .xv-layer:not(.xv-board) { opacity: .4; }
+main:has(.hl-glass:is(:hover, :focus-visible), .hl-glass[aria-pressed="true"]) .xv-leader-glass,
+main:has(.hl-cell:is(:hover, :focus-visible), .hl-cell[aria-pressed="true"]) .xv-leader-cell,
+main:has(.hl-board:is(:hover, :focus-visible), .hl-board[aria-pressed="true"]) .xv-leader-board { stroke: var(--copper); }
+
+/* Copper traces: a single "current" pass when they scroll into view. */
+.trace-path { stroke-dasharray: 6 0; }
+.trace-current { stroke-dasharray: 40 2000; stroke-dashoffset: 2040; opacity: 0; }
+.is-live .trace-current { animation: current 2.4s cubic-bezier(.4, 0, .2, 1) .2s 1 forwards; }
+@keyframes current { 0% { stroke-dashoffset: 2040; opacity: 1; } 95% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+:root.dark .trace-path, :root:not(.light) .trace-path { filter: drop-shadow(0 0 3px var(--glow)); }
+
+/* Repair tags swing in once on the rail. */
+.tag-hang { transform-origin: 50% 0; }
+.is-live .tag-hang { animation: sway 1.6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes sway { 0% { transform: rotate(-7deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: rotate(var(--tilt, 0deg)); } }
+
+/* FAQ markers */
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .pm::before, .faq .pm::after { content: ""; position: absolute; inset: 50% 25% auto; height: 2px; margin-top: -1px; background: currentColor; }
+.faq .pm::after { transform: rotate(90deg); transition: transform .2s; }
+.faq[open] .pm::after { transform: rotate(0deg); }
+
+/* Mobile disclosure nav */
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+
+.map iframe { width: 100%; height: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); display: block; }
+
+/* Theme-switched raster artwork: light by default, dark under .dark or system dark preference. */
+.theme-img-light { display: block; }
+.theme-img-dark { display: none; }
+:root.dark .theme-img-light { display: none; }
+:root.dark .theme-img-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .theme-img-light { display: none; }
+  :root:not(.light) .theme-img-dark { display: block; }
+}
+
 .enquiry__host { display: block; }
 .enquiry__status { margin-top: 1rem; color: var(--muted); }
 .enquiry[data-state="present"] > .enquiry__status { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .trace-current { display: none; }
+  .tag-hang { transform: rotate(var(--tilt, 0deg)); }
 }
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
+  nav, .skip-link, .enquiry, button, .no-print, .menu, svg { display: none !important; }
+  .theme-img-light { display: block !important; }
+  .theme-img-dark { display: none !important; }
+  html { background: white !important; color: black; }
+  :root { --surface: #fff; --text: #000; --muted: #333; --line: #999; --accent-ink: #000; --copper-ink: #000; }
+  .plate { clip-path: none !important; box-shadow: none !important; background: none !important; }
+  .lifted { filter: none !important; }
+  .board-band, .perf-top { -webkit-mask: none !important; mask: none !important; }
+  .ruler, .ruler-y, .graticule, .ribbon, .mouse-bites, .hazard, .pcb-print, .screws-print, .board-band::before, .board-band::after, .punched::before, .perf-top::before { display: none !important; }
+  .cut-mat, .project-mat, .board-band { background: none !important; }
+  header, footer { background: none !important; color: black !important; }
   a { color: inherit; }
 }

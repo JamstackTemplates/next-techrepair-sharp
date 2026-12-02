@@ -29,3 +29,30 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
+
+import { business } from '../content/business.ts';
+import { parseOpeningHours } from '../lib/hours.ts';
+const sampleShopHours = parseOpeningHours('Mo-Fr 09:30–18:30; Sa 10:00–17:00');
+const shop = (iso: string) => openingLabel(sampleShopHours, 'America/Los_Angeles', new Date(iso));
+test('the counter hours: weekday close, Saturday open, Sunday closed', () => {
+  if (business.hours.length) assert.doesNotThrow(() => validateHours(business.hours));
+  assert.doesNotThrow(() => validateHours(sampleShopHours));
+  // Friday 4 Dec 2026, Pacific Standard Time (UTC−8)
+  assert.equal(shop('2026-12-05T02:29:00Z'), 'Open now · until 18:30');
+  assert.equal(shop('2026-12-05T02:30:00Z'), 'Closed · opens Saturday at 10:00');
+  // Saturday 5 Dec 2026
+  assert.equal(shop('2026-12-05T17:59:00Z'), 'Closed · opens today at 10:00');
+  assert.equal(shop('2026-12-05T18:00:00Z'), 'Open now · until 17:00');
+  // Sunday 6 Dec 2026, all day
+  assert.equal(shop('2026-12-06T20:00:00Z'), 'Closed · opens Monday at 09:30');
+});
+test('the counter hours keep local time across US DST changes', () => {
+  // Monday after spring forward (8 Mar 2027 is PDT, UTC−7): opens 09:30 local = 16:30Z
+  assert.equal(shop('2027-03-15T16:29:00Z'), 'Closed · opens today at 09:30');
+  assert.equal(shop('2027-03-15T16:30:00Z'), 'Open now · until 18:30');
+  // Spring-forward Sunday itself stays closed
+  assert.equal(shop('2027-03-14T18:00:00Z'), 'Closed · opens Monday at 09:30');
+  // Monday after fall back (7 Nov 2027 → PST, UTC−8): opens 09:30 local = 17:30Z
+  assert.equal(shop('2027-11-08T17:29:00Z'), 'Closed · opens today at 09:30');
+  assert.equal(shop('2027-11-08T17:30:00Z'), 'Open now · until 18:30');
+});

@@ -1,0 +1,28 @@
+{
+  "domain": "solder-and-screen.example",
+  "values": {
+    "name": "Solder & Screen Works",
+    "timeZone": "Europe/London",
+    "description": "Independent phone, tablet and laptop workshop in Bristol offering clear estimates, bench diagnostics and fast turnaround.",
+    "headline": "Shattered screen. Tired cell. Sorted today.",
+    "introduction": "Clear upfront estimates for phones, tablets and laptops — check our workshop’s typical cost and repair time before dropping yours off.",
+    "email": "repairs@solderandscreen.example",
+    "phone": "+44 117 496 0482",
+    "address": {
+      "streetAddress": "48 Park Street",
+      "addressLocality": "Bristol",
+      "addressRegion": "",
+      "postalCode": "BS1 5JG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:00–18:00",
+      "tuesday": "09:00–18:00",
+      "wednesday": "09:00–18:00",
+      "thursday": "09:00–18:00",
+      "friday": "09:00–16:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}
